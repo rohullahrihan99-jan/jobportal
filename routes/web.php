@@ -23,16 +23,16 @@ Route::get('/', function () {
 
                                   //C R U D :-
 
-// Route::get('/insert',function(){
-//  // DB::insert('insert into posts(name,description) values(? , ?)',['post nsme',' post description']);
+ Route::get('/insert',function(){
+ DB::insert('insert into posts(name,description) values(? , ?)',['post nsme',' post description']);
 
 
-//   DB::table('posts')->insert([
-//     'name'=>'this is second name',
-//     'description'=>'this is second description',
-//   ]);
-//   return 'inser successfuly';
-// });
+  DB::table('posts')->insert([
+    'name'=>'this is second name',
+    'description'=>'this is second description',
+  ]);
+  return 'inser successfuly';
+});
 
 
 
@@ -76,9 +76,76 @@ Route::get('/', function () {
 //   $posts->save();
 });
 
-Route::get('Biscupdate', function () {
-  $posts= post::find(3);
-  $posts->name = 'Laravet cuorse updated';
-  $posts->description = 'we fallow your update cuorse';
-$posts->save();
+// Route::get('Biscupdate', function () {
+//   $posts= post::find(3);
+//   $posts->name = 'Laravet cuorse updated';
+//   $posts->description = 'we fallow your update cuorse';
+// $posts->save();
+// });
+
+
+
+
+// Route::get('update', function () {  
+//   post::where('id',6)->update(['name'=>'this is update recured ','description'=>'also updated']);
+// return "the recutd updated";
+//   });
+
+
+   //Hard method deleted:-
+
+
+// Route::get('delete', function () {
+   // $posts = Post::find('5');
+   // $posts->delete();
+
+           // onther wethod:-
+   //post::destroy(3);
+
+   //post::destroy(1,7);
+
+   // post::where('in_admin',0)->delete();
+
+  //  return "recurd deleted";
+// });
+
+Route::get('/softdeletes/{id}',function($id) {
+$post=post::find($id);
+$post->delete();
+});
+Route::get('/read',function() {  
+   $post=post::all();
+   return $post;
+});
+Route::get('readsoftdelete',function() {  
+   $post =post::withTrashed()->get();
+   return $post;
+});
+
+
+Route::get('readsoftdeleteonly',function() {  
+   $post =post::onlyTrashed()->get();
+   return $post;
+});
+
+Route::get('restore',function() {  
+   $post =post::withTrashed()->where('in_admin','0');
+   $post ->restore();
+  return" softdeleted file restored";
+});
+Route::get("create",function() {
+   DB::table("posts")->insert([
+      "name"=> "khan",
+      "description"=> "khanjan",
+      ]);
+});
+Route::get("onetoone",function() {
+   $posts= post::find(1);
+   $user = $posts->user;
+   return $user;
+});
+Route::get("/onetomany", function() {
+   $post= post::find(1);
+   $commente= $post->comments;
+   return $commente;
 });
