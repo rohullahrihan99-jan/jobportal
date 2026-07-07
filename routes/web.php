@@ -76,9 +76,9 @@ Route::get('/', function () {
 //   $posts->save();
 });
 
-// Route::get('Biscupdate', function () {
-//   $posts= post::find(3);
-//   $posts->name = 'Laravet cuorse updated';
-//   $posts->description = 'we fallow your update cuorse';
-// $posts->save();
-// });
+Route::get('Biscupdate', function () {
+  $posts= post::find(3);
+  $posts->name = 'Laravet cuorse updated';
+  $posts->description = 'we fallow your update cuorse';
+$posts->save();
+});
