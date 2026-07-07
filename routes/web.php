@@ -68,17 +68,17 @@ Route::get('/', function () {
 // });
 
 
-// Route::get('/create', function () {
-//   $posts= new post ;
+Route::get('/create', function () {
+  $posts= new post ;
 
-//   $posts->name= 'Laravel course by Rihan';
-//   $posts->description= 'we fallow yuor course';
-//   $posts->save();
-// });
-
-Route::get('Biscupdate', function () {
-  $posts= post::find(3);
-  $posts->name = 'Laravet cuorse updated';
-  $posts->description = 'we fallow your update cuorse';
-$posts->save();
+  $posts->name= 'Laravel course by Rihan';
+  $posts->description= 'we fallow yuor course';
+  $posts->save();
 });
+
+// Route::get('Biscupdate', function () {
+//   $posts= post::find(3);
+//   $posts->name = 'Laravet cuorse updated';
+//   $posts->description = 'we fallow your update cuorse';
+// $posts->save();
+// });
