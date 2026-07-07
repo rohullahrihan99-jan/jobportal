@@ -68,12 +68,12 @@ Route::get('/', function () {
 // });
 
 
-Route::get('/create', function () {
-  $posts= new post ;
+// Route::get('/create', function () {
+//   $posts= new post ;
 
-  $posts->name= 'Laravel course by Rihan';
-  $posts->description= 'we fallow yuor course';
-  $posts->save();
+//   $posts->name= 'Laravel course by Rihan';
+//   $posts->description= 'we fallow yuor course';
+//   $posts->save();
 });
 
 // Route::get('Biscupdate', function () {
