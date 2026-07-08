@@ -25,4 +25,5 @@ class post extends Model
     public function comments(){
         return $this->hasMany(Commente::class);
     }
-};
+    
+}
